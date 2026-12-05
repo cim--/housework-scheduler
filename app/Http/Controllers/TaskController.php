@@ -33,7 +33,8 @@ class TaskController extends Controller
         
         return view('dashboard', [
             'active' => $active,
-            'items' => $items
+            'items' => $items,
+	    'oneoff' => Scheduler::where('code', 'ONCE')->first(),
         ]);
     }
 
